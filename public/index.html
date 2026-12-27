@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#f2f2f7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>OpenRoute Maps</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M21 3 3 10.2l7.4 2.4L12.8 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow-fill" viewBox="0 0 24 24"><path d="M21 3 3 10.2l7.4 2.4L12.8 21z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 4.8-9 4.8-9-4.8zM3 12.2l9 4.8 9-4.8M3 16.6l9 4.8 9-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".35"/><path d="m8.5 8.5 7 7m0-7-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="currentColor"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 12.5 6.6 8a2 2 0 0 1 1.9-1.4h7a2 2 0 0 1 1.9 1.4l1.6 4.5M4 12.5h16v4.5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1V16h-9v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.5" cy="14.3" r="1" fill="currentColor"/><circle cx="16.5" cy="14.3" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="2" fill="currentColor"/><path d="m9 22 1.8-7-2.3-2.4 1-4.6L13 6.5l3 4 3 1M13 8.5l-.8 4.2 3.3 3.3V22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="16.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18.5" cy="16.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m5.5 16.5 3.5-8h6l3.5 8M9 8.5 8 6H6m7.5 2.5L11 16.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3h3l1.4 4-2 1.3a11 11 0 0 0 5.7 5.7l1.3-2 4 1.4v3a2 2 0 0 1-2.2 2A15.8 15.8 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3z" fill="currentColor"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5m0 0-6 6m6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><path d="M12 3 16 12H8z" fill="#ff3b30"/><path d="M12 21 8 12h8z" fill="currentColor" opacity=".55"/></symbol>
+</svg>
+
+<div id="map" aria-label="Map"></div>
+
+<div id="chips">
+  <div id="wx" class="glass chip" hidden></div>
+  <div id="trafficChip" class="glass chip" hidden></div>
+</div>
+
+<div id="controls">
+  <div class="glass group">
+    <button id="btnLayers" aria-label="Map settings"><svg class="ic"><use href="#i-layers"/></svg></button>
+    <button id="btnLoc" aria-label="Show my location"><svg class="ic"><use href="#i-arrow"/></svg></button>
+  </div>
+  <button id="btnCompass" class="glass round" aria-label="Reset north" hidden><svg class="ic"><use href="#i-compass"/></svg></button>
+</div>
+
+<div id="pop" class="glass" hidden>
+  <div class="pop-title">Appearance</div>
+  <div class="seg" id="segTheme"></div>
+  <label class="row-toggle"><span>Live traffic (NL motorways)</span><input type="checkbox" id="tglTraffic"><i class="sw"></i></label>
+  <div class="legend"><b style="background:#ff3b30"></b>&lt;30 <b style="background:#ff9500"></b>&lt;60 <b style="background:#ffcc00"></b>&lt;85 <b style="background:#34c759"></b>85+ km/h</div>
+</div>
+
+<div id="navTop" class="glass" hidden>
+  <div id="navIcon"><svg class="ic"><use href="#i-up"/></svg></div>
+  <div><div id="navDist">–</div><div id="navText">–</div></div>
+</div>
+<div id="navBottom" class="glass" hidden>
+  <div class="nb-col"><div id="nbEta" class="nb-big">–</div><div class="nb-sub">arrival</div></div>
+  <div class="nb-col"><div id="nbMin" class="nb-big">–</div><div class="nb-sub">min</div></div>
+  <div class="nb-col"><div id="nbKm" class="nb-big">–</div><div class="nb-sub">km</div></div>
+  <button id="nbVoice" class="nb-btn" aria-label="Voice guidance"><svg class="ic"><use href="#i-sound"/></svg></button>
+  <button id="nbEnd" class="nb-end">End</button>
+</div>
+<div id="speedo" class="glass" hidden><b id="spdV">0</b><span>km/h</span></div>
+
+<div id="sheet" class="glass">
+  <div id="grab"></div>
+  <div id="searchrow">
+    <svg class="ic s"><use href="#i-search"/></svg>
+    <input id="q" type="search" enterkeyhint="search" placeholder="Search Maps" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Search places">
+    <button id="qClear" aria-label="Clear" hidden><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+  <div id="content"></div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="geo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
